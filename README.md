@@ -2,7 +2,7 @@
 
 A GNOME Shell top-bar extension for CPU usage, temperature, and clock speed. The dropdown includes history graphs, memory usage, and NVIDIA GPU telemetry when `nvidia-smi` is available.
 
-The extension metadata lists GNOME Shell 45 through 51. Runtime behavior on GNOME 51 has yet to be verified.
+The extension supports GNOME Shell 45 through 51. Startup was verified on GNOME Shell 51.1.
 
 ![CPU and GPU history graphs and memory readings in the GNOME Shell dropdown](docs/cpu-gpu-monitor.png)
 

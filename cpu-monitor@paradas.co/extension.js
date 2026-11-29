@@ -183,6 +183,15 @@ function fgColor(actor) {
 const label = (text, cls, props = {}) => new St.Label({text, style_class: cls, y_align: Clutter.ActorAlign.CENTER, ...props});
 const spacer = () => new St.Widget({x_expand: true});
 
+function verticalBox(styleClass) {
+    const box = new St.BoxLayout({style_class: styleClass, x_expand: true});
+    if ('orientation' in box)
+        box.orientation = Clutter.Orientation.VERTICAL;
+    else
+        box.vertical = true;
+    return box;
+}
+
 const fmtGHz = mhz => `${(mhz / 1000).toFixed(2)} GHz`;
 
 const NVIDIA_SMI = GLib.find_program_in_path('nvidia-smi');
@@ -270,7 +279,7 @@ class CpuIndicator extends PanelMenu.Button {
     // ── Menu building blocks ────────────────────────────────────────────
 
     _card(icon, title, subtitle) {
-        const card = new St.BoxLayout({style_class: 'cm-card', vertical: true, x_expand: true});
+        const card = verticalBox('cm-card');
         const header = new St.BoxLayout({style_class: 'cm-header', x_expand: true});
         header.add_child(this._icon(icon, 'cm-header-icon'));
         header.add_child(label(title, 'cm-title'));
@@ -291,7 +300,7 @@ class CpuIndicator extends PanelMenu.Button {
         row.layout_manager.homogeneous = true;
         const tiles = {};
         for (const [name, unit] of specs) {
-            const tile = new St.BoxLayout({style_class: 'cm-tile', vertical: true, x_expand: true});
+            const tile = verticalBox('cm-tile');
             tile.add_child(label(name.toUpperCase(), 'cm-tile-label'));
             const valueRow = new St.BoxLayout({style_class: 'cm-tile-value-row'});
             const value = label('–', 'cm-tile-value');
@@ -350,7 +359,7 @@ class CpuIndicator extends PanelMenu.Button {
         this.menu.box.add_style_class_name('cm-menu');
         // Single non-interactive item hosting all cards (raw children don't count for isEmpty())
         const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false, style_class: 'cm-item'});
-        this._cards = new St.BoxLayout({style_class: 'cm-cards', vertical: true, x_expand: true});
+        this._cards = verticalBox('cm-cards');
         item.add_child(this._cards);
         this.menu.addMenuItem(item);
 
