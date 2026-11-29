@@ -1,0 +1,36 @@
+# CPU / GPU Monitor
+
+A GNOME Shell top-bar extension for CPU usage, temperature, and clock speed. The dropdown includes history graphs, memory usage, and NVIDIA GPU telemetry when `nvidia-smi` is available.
+
+The extension metadata lists GNOME Shell 45 through 51. Runtime behavior on GNOME 51 has yet to be verified.
+
+## Install
+
+Run from this checkout in your GNOME session.
+
+```sh
+./install.sh
+```
+
+The installer links the checkout into your user extensions directory and enables the extension. If you already have a standalone copy, move it to a backup location outside the extensions directory first. Sign out and back in so GNOME loads the linked extension on its next startup.
+
+## Optional CPU power readings
+
+On systems with Linux `intel-rapl:0` counters, the bundled systemd helper samples CPU package and core power. Install it only if you want those readings.
+
+```sh
+sudo install -m 0755 cpu-monitor@paradas.co/helper/cpu-power.sh /usr/local/bin/cpu-power.sh
+sudo install -m 0644 cpu-monitor@paradas.co/helper/cpu-power.service /etc/systemd/system/cpu-power.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now cpu-power.service
+```
+
+The helper publishes averaged watts to `/run/cpu-power/watts`. Adjust the electricity price, currency, and extra baseline watts in `~/.config/cpu-monitor/config.json`.
+
+```json
+{
+  "price_per_kwh": 0.17,
+  "currency": "$",
+  "extra_watts": 0
+}
+```

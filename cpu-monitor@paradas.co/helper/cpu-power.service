@@ -1,0 +1,17 @@
+[Unit]
+Description=Publish averaged CPU power for cpu-monitor GNOME extension
+
+[Service]
+ExecStart=/usr/local/bin/cpu-power.sh
+RuntimeDirectory=cpu-power
+RuntimeDirectoryMode=0755
+UMask=0022
+Restart=on-failure
+ProtectSystem=strict
+ReadWritePaths=/run/cpu-power
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
