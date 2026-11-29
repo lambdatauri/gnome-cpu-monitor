@@ -4,6 +4,8 @@ A GNOME Shell top-bar extension for CPU usage, temperature, and clock speed. The
 
 The extension metadata lists GNOME Shell 45 through 51. Runtime behavior on GNOME 51 has yet to be verified.
 
+![CPU and GPU history graphs and memory readings in the GNOME Shell dropdown](docs/cpu-gpu-monitor.png)
+
 ## Install
 
 Run from this checkout in your GNOME session.
