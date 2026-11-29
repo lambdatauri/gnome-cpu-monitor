@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-uuid='cpu-monitor@paradas.co'
+uuid='cpu-monitor@lambdatauri.dev'
 source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/$uuid"
 extensions_dir="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
 destination="$extensions_dir/$uuid"

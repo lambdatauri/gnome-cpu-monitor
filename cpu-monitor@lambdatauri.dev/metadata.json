@@ -1,5 +1,5 @@
 {
-  "uuid": "cpu-monitor@paradas.co",
+  "uuid": "cpu-monitor@lambdatauri.dev",
   "name": "CPU / GPU Monitor",
   "description": "Shows CPU and GPU temperature, usage and clock speed in the top bar, with a history graph in a dropdown.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],

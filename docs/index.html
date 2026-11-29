@@ -50,12 +50,18 @@ cd gnome-cpu-monitor
 ./install.sh</code></pre>
           </div>
           <p class="leading-relaxed text-slate-300">The installer links the checkout into your user extensions directory, so keep the cloned folder in place. If a standalone copy is already installed, move that copy to a backup location outside the extensions directory before running the installer.</p>
+          <h3 class="pt-2 text-xl font-semibold">Upgrade an existing installation</h3>
+          <p class="leading-relaxed text-slate-300">If you installed the old <code class="text-cyan-200">cpu-monitor@paradas.co</code> version, disable it before installing the renamed extension. If you already have a checkout, pull the update and run <code class="text-cyan-200">./install.sh</code> again. Your electricity rate settings and energy history carry over.</p>
+          <div class="terminal">
+            <div class="terminal-bar"><span>Terminal</span><button type="button" class="copy" data-copy="upgrade-command" hidden>Copy</button></div>
+            <pre><code id="upgrade-command">gnome-extensions disable cpu-monitor@paradas.co</code></pre>
+          </div>
           <h3 class="pt-2 text-xl font-semibold">Enable and verify</h3>
           <p class="leading-relaxed text-slate-300">If the indicator doesn’t appear, sign out and back in to let GNOME load the extension. Then run these commands and look for <code class="text-cyan-200">State: ACTIVE</code>.</p>
           <div class="terminal">
             <div class="terminal-bar"><span>Terminal</span><button type="button" class="copy" data-copy="enable-command" hidden>Copy</button></div>
-            <pre><code id="enable-command">gnome-extensions enable cpu-monitor@paradas.co
-gnome-extensions info cpu-monitor@paradas.co</code></pre>
+            <pre><code id="enable-command">gnome-extensions enable cpu-monitor@lambdatauri.dev
+gnome-extensions info cpu-monitor@lambdatauri.dev</code></pre>
           </div>
         </section>
 
@@ -64,8 +70,8 @@ gnome-extensions info cpu-monitor@paradas.co</code></pre>
           <p class="leading-relaxed text-slate-300">If your system exposes <code class="text-cyan-200">/sys/class/powercap/intel-rapl:0</code> and uses systemd, install the bundled helper from inside the checkout to show CPU package and core power.</p>
           <div class="terminal">
             <div class="terminal-bar"><span>Terminal</span><button type="button" class="copy" data-copy="power-command" hidden>Copy</button></div>
-            <pre><code id="power-command">sudo install -m 0755 cpu-monitor@paradas.co/helper/cpu-power.sh /usr/local/bin/cpu-power.sh
-sudo install -m 0644 cpu-monitor@paradas.co/helper/cpu-power.service /etc/systemd/system/cpu-power.service
+            <pre><code id="power-command">sudo install -m 0755 cpu-monitor@lambdatauri.dev/helper/cpu-power.sh /usr/local/bin/cpu-power.sh
+sudo install -m 0644 cpu-monitor@lambdatauri.dev/helper/cpu-power.service /etc/systemd/system/cpu-power.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now cpu-power.service</code></pre>
           </div>
