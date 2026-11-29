@@ -8,6 +8,8 @@ The extension supports GNOME Shell 45 through 51. Startup was verified on GNOME 
 
 ## Install
 
+[Open the installation guide](https://lambdatauri.github.io/gnome-cpu-monitor/).
+
 Run from this checkout in your GNOME session.
 
 ```sh

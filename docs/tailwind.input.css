@@ -1,0 +1,28 @@
+/* From the repo root:
+   npm install --no-save --no-package-lock tailwindcss@4.3.2 @tailwindcss/cli@4.3.2
+   npx tailwindcss -i docs/tailwind.input.css -o docs/site.css --minify
+*/
+@import "tailwindcss" source(none);
+@source "./index.html";
+
+@layer components {
+    .terminal {
+        @apply overflow-hidden rounded-xl border border-slate-800 bg-slate-900;
+    }
+
+    .terminal-bar {
+        @apply flex min-h-12 items-center justify-between border-b border-slate-800 px-4 font-mono text-sm text-slate-300;
+    }
+
+    .terminal pre {
+        @apply overflow-x-auto px-4 py-4 text-sm leading-relaxed text-cyan-100;
+    }
+
+    .copy {
+        @apply cursor-pointer rounded-md border border-slate-700 px-3 py-1.5 font-sans text-sm font-semibold text-cyan-200 hover:bg-slate-800;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-cyan-300;
+    }
+}
